@@ -27,7 +27,6 @@ def test_predict_endpoint_passes_sleep_request_to_service(monkeypatch):
         return "Mild"
 
     monkeypatch.setattr(prediction_controller.service, "predict", fake_predict)
-    monkeypatch.setattr(app_module, "init_db", lambda app: None)
 
     app = app_module.create_app({"TESTING": True})
     response = app.test_client().post("/digital-insomnia/predict", json=payload)
