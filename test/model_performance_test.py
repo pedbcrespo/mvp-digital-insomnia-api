@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATASET_PATH = PROJECT_ROOT / "csv" / "sleep_debt_screen_time.csv"
 MODEL_PATH = PROJECT_ROOT / "artifacts" / "sleep_debt_pipeline.joblib"
 
-# Exemplo: escolha e justifique o limite para o seu projeto.
+# O valor minimo que achei foi de 0.45 entao coloquei 0.40 pra ter uma margem de segurança
 MIN_F1_MACRO = 0.40
 
 FEATURES = [
