@@ -4,6 +4,10 @@ API de um MVP acadêmico que utiliza um modelo de classificação para estimar u
 
 O projeto recebe os mesmos campos usados como features no treinamento do modelo, executa a previsão e retorna uma classe. O modelo é treinado no Google Colab e carregado pela API como um arquivo .joblib.
 
+## SEGURANÇA E PRIVACIDADE
+
+Dados sobre sono, consumo de cafeína e uso de telas podem revelar hábitos pessoais. Neste projeto, o dataset é simulado e não representa participantes reais. Em uma aplicação com dados reais, eu coletaria apenas as informações necessárias e substituiria identificadores diretos por códigos aleatórios. Se fosse necessário relacionar um código à pessoa, essa chave ficaria separada dos dados, protegida e acessível somente a quem realmente precisasse dela. Isso é pseudonimização: ainda existe a possibilidade de reidentificação. Também seriam importantes o controle de acesso e a proteção dos arquivos armazenados. A credibilidade dos dados depende de sua origem e validação, não de expor a identidade do usuário.
+
 ## Dataset e treinamento
 
 O dataset foi obtido no Kaggle usando o KaggleHub:
@@ -16,8 +20,6 @@ O notebook realiza o pré-processamento e treina um classificador. Ao final, exp
     joblib.dump(model, "sleep_debt_pipeline.joblib")
 
 O alvo tem três classes: No Debt, Mild e Moderate/Severe. As categorias Moderate e Severe foram agrupadas porque o dataset contém poucos exemplos Severe.
-
-**Limitação:** a página do dataset informa que os registros foram gerados por simulação. Portanto, o modelo aprende padrões desses dados simulados; os resultados não comprovam relações sobre pessoas reais e não devem ser usados para diagnóstico ou orientação médica.
 
 ## Como a API recebe uma previsão
 
@@ -53,34 +55,30 @@ A documentação interativa do Flask-RESTX fica em:
 ## Configuração do modelo
 
 A API procura o artefato local em:
-
     artifacts/sleep_debt_pipeline.joblib
 
-### Usar um arquivo local
 
-Baixe o arquivo gerado pelo Colab e coloque-o nesse caminho. Se a pasta artifacts/ não existir, a API a cria durante a inicialização.
-
-### Baixar o modelo automaticamente
-
-Também é possível configurar um link HTTPS direto para o arquivo. Se o artefato local não existir, a API tenta baixá-lo ao iniciar:
-
-    $env:SLEEP_MODEL_URL = "https://seu-host/sleep_debt_pipeline.joblib"
-    $env:SLEEP_MODEL_SHA256 = "hash-sha256-do-arquivo"
-
-SLEEP_MODEL_SHA256 é opcional, mas permite verificar a integridade do arquivo baixado. Use somente um artefato de uma origem confiável: carregar arquivos joblib de terceiros pode executar código.
-
-Se não houver arquivo local nem SLEEP_MODEL_URL, a API inicia com um aviso, mas as previsões ficam indisponíveis até o modelo ser colocado em artifacts/ ou uma URL ser configurada.
 
 ## Instalação e execução
 
-Requisitos: Python 3.12 ou compatível com as dependências listadas em requirements.txt.
+Requisitos: Python 3.12
 
-No PowerShell, a partir da pasta do projeto:
-
+* criando o venv
+'''
     python -m venv venv
+'''
+* ativa o ambiente
+'''
     .\venv\Scripts\Activate.ps1
+'''
+* instala as libs
+'''
     pip install -r requirements.txt
+'''
+* executa o projeto
+'''
     python app.py
+'''
 
 Com o servidor em execução, envie uma requisição POST para:
 
@@ -88,13 +86,6 @@ Com o servidor em execução, envie uma requisição POST para:
 
 O corpo deve ser JSON e conter todas as features indicadas no exemplo. O pipeline carregado aplica o mesmo pré-processamento usado no treinamento.
 
-## Testes
-
-Com o ambiente virtual ativado e a partir da raiz do projeto:
-
-    pytest
-
-A configuração em pytest.ini aponta o pytest para a raiz do projeto e descobre os testes na pasta test/.
 
 ## Estrutura principal
 
